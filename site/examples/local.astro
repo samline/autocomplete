@@ -12,7 +12,9 @@ import './_shared.css'
 
 <script>
   import { createAutocomplete } from '@samline/autocomplete'
-  createAutocomplete('#preview-state', {
+  import { preview, fill } from '../../shared/lib/preview'
+
+  preview('local', () => createAutocomplete('#preview-state', {
     source: [
       'Aguascalientes',
       'Baja California',
@@ -26,5 +28,8 @@ import './_shared.css'
       'Yucatán',
     ],
     messages: { empty: ({ query }) => `No state matches “${query}”` },
+  }), {
+    'Without accents': root => fill(root, 'input', 'queretaro'),
+    'No results': root => fill(root, 'input', 'zzz'),
   })
 </script>

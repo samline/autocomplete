@@ -22,7 +22,7 @@ const html = example.files.html.replace(
 <script>
   import { createAutocomplete, createSearch } from '@samline/autocomplete'
   import { mountElements } from '../../shared/lib/mount-elements'
-  import { preview } from '../../shared/lib/preview'
+  import { preview, fill } from '../../shared/lib/preview'
   import { setupPills } from './behaviors/pills.js'
   import { setupHooks } from './behaviors/hooks.js'
   import { setupPlugins } from './behaviors/plugins.js'
@@ -32,11 +32,110 @@ const html = example.files.html.replace(
   import { setupPalette } from './behaviors/palette.js'
   import { setupDependent } from './behaviors/dependent.js'
 
-  // Examples that keep a selection or a log get Reset. preview() stores the
-  // authored markup before mountElements changes it; restoring that markup
-  // makes mountElements destroy the old controller and mount a new one.
-  const resettable = new Set(['pills', 'hooks', 'plugins', 'state', 'palette', 'dependent'])
-  for (const id of resettable) preview(id, () => {})
+  // preview() stores the authored markup before mountElements changes it;
+  // restoring that markup makes mountElements destroy the old controller and
+  // mount a new one. A try waits for that mount, then acts like a visitor.
+  const ready = () => new Promise(resolve => setTimeout(resolve, 50))
+  const field = 'input[type="text"]'
+  const pick = async (root: HTMLElement, query: string, option = 0) => {
+    fill(root, field, query)
+    for (let wait = 0; wait < 40; wait += 1) {
+      const item = root.querySelectorAll<HTMLElement>('[role="option"]')[option]
+      if (item) return item.click()
+      await new Promise(resolve => setTimeout(resolve, 50))
+    }
+  }
+  const tries: Record<string, Record<string, (root: HTMLElement) => void>> = {
+    pills: {
+      'Two teams': async root => {
+        await ready()
+        await pick(root, 'en')
+        await pick(root, 'sup')
+      },
+      'No more matches': async root => {
+        await ready()
+        await pick(root, 'sup')
+        fill(root, field, 'sup')
+      },
+    },
+    hooks: {
+      'Hash prefix': async root => {
+        await ready()
+        fill(root, field, '#de')
+      },
+      Unavailable: async root => {
+        await ready()
+        await pick(root, 'ent')
+      },
+    },
+    plugins: {
+      'Source called': async root => {
+        await ready()
+        fill(root, field, 'en')
+      },
+      'Cache hit': async root => {
+        await ready()
+        fill(root, field, 'en')
+        await new Promise(resolve => setTimeout(resolve, 150))
+        root.querySelector<HTMLButtonElement>('[data-repeat]')!.click()
+      },
+    },
+    state: {
+      'Another team': async root => {
+        await ready()
+        await pick(root, 'su')
+      },
+    },
+    rendering: {
+      'No results': async root => {
+        await ready()
+        fill(root, field, 'zzz')
+      },
+      'Service down': async root => {
+        await ready()
+        const failure = root.querySelector<HTMLInputElement>('input[type="checkbox"]')!
+        failure.checked = true
+        fill(root, field, 'en')
+      },
+    },
+    headless: {
+      'One match': async root => {
+        await ready()
+        fill(root, field, 'sup')
+      },
+      'No match': async root => {
+        await ready()
+        fill(root, field, 'zzz')
+      },
+    },
+    palette: {
+      'By keyword': async root => {
+        await ready()
+        fill(root, field, 'invoice')
+      },
+      'Run an action': async root => {
+        await ready()
+        await pick(root, 'new')
+      },
+    },
+    dependent: {
+      'Cities in Spain': async root => {
+        await ready()
+        const country = root.querySelector<HTMLSelectElement>('select')!
+        country.value = 'Spain'
+        country.dispatchEvent(new Event('change', { bubbles: true }))
+        fill(root, field, 'ma')
+      },
+      'No match': async root => {
+        await ready()
+        const country = root.querySelector<HTMLSelectElement>('select')!
+        country.value = 'Mexico'
+        country.dispatchEvent(new Event('change', { bubbles: true }))
+        fill(root, field, 'zzz')
+      },
+    },
+  }
+  for (const [id, actions] of Object.entries(tries)) preview(id, () => {}, actions)
 
   mountElements('[data-advanced-preview]', root => {
     if (root.dataset.advancedPreview === 'headless') return setupHeadless(root, createSearch)

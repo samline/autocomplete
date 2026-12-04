@@ -18,7 +18,7 @@ const endpoint = sitePath('cities.json')
 
 <script>
   import { createAutocomplete } from '@samline/autocomplete'
-  import { preview } from '../../shared/lib/preview'
+  import { preview, fill } from '../../shared/lib/preview'
   type City = { key: string; name: string; country: string }
 
   preview('basic', stage => {
@@ -39,5 +39,8 @@ const endpoint = sitePath('cities.json')
       },
     })
     return controller
+  }, {
+    'Several matches': root => fill(root, 'input', 'san'),
+    'No results': root => fill(root, 'input', 'zzz'),
   })
 </script>

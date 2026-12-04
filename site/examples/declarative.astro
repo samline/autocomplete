@@ -23,5 +23,10 @@ import './_shared.css'
 <script>
   // The standalone script mounts on its own; the package entry needs one call.
   import { mount } from '@samline/autocomplete'
-  mount()
+  import { preview, fill } from '../../shared/lib/preview'
+
+  preview('declarative', () => mount(), {
+    'Without accents': root => fill(root, 'input', 'limon'),
+    'No results': root => fill(root, 'input', 'zzz'),
+  })
 </script>

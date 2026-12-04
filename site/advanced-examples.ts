@@ -28,14 +28,14 @@ const css = `[data-example] { display: grid; gap: .75rem; }
 [data-example] .field { position: relative; }
 [data-example] label { display: block; margin-bottom: .5rem; }
 [data-example] input[type="text"] { box-sizing: border-box; width: 100%; padding: .75rem 1rem; border: 1px solid var(--color-border, #888); border-radius: .5rem; background: var(--color-bg-soft, #fff); color: inherit; font: inherit; }
-[data-example] button { padding: .5rem .75rem; border: 1px solid var(--color-border, #888); border-radius: .5rem; background: var(--color-bg-soft, #fff); color: inherit; font: inherit; cursor: pointer; }
+[data-example] button { min-height: 3.125rem; padding: .5rem 1.4rem; border: 1px solid var(--palette-button-border, #888); border-radius: .875rem; background: var(--palette-button-surface, #fff); color: inherit; font: inherit; font-size: .875rem; font-weight: 500; cursor: pointer; }
 [data-example] button:focus-visible, [data-example] input:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 [data-example] p { margin: 0; overflow-wrap: anywhere; }
 [data-example] .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 [data-example] [data-pills] { display: flex; flex-wrap: wrap; gap: .375rem; margin: 0; padding: 0; list-style: none; }
 [data-example] [data-pills]:empty { display: none; }
 [data-example] .pill { display: flex; max-width: 100%; }
-[data-example] .pill button { box-sizing: border-box; display: inline-flex; align-items: center; gap: .375rem; max-width: 100%; height: 2rem; padding: 0 .625rem; border: 1px solid var(--color-border, #888); border-radius: 1rem; background: var(--color-bg, #f4f4f5); color: inherit; font: inherit; font-size: .875rem; line-height: 1; overflow-wrap: anywhere; cursor: pointer; }
+[data-example] .pill button { box-sizing: border-box; min-height: 0; font-weight: 400; display: inline-flex; align-items: center; gap: .375rem; max-width: 100%; height: 2rem; padding: 0 .625rem; border: 1px solid var(--color-border, #888); border-radius: 1rem; background: var(--color-bg, #f4f4f5); color: inherit; font: inherit; font-size: .875rem; line-height: 1; overflow-wrap: anywhere; cursor: pointer; }
 [data-example] .pill button:hover { background: var(--color-bg-soft, #e4e4e7); }
 [data-example] .pill button svg { width: .875rem; height: .875rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; opacity: .7; }
 [data-example] .pill button:hover svg { opacity: 1; }

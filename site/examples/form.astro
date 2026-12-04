@@ -23,7 +23,7 @@ const endpoint = sitePath('cities.json')
 
 <script>
   import { createAutocomplete } from '@samline/autocomplete'
-  import { preview } from '../../shared/lib/preview'
+  import { preview, fill } from '../../shared/lib/preview'
   type City = { key: string; name: string; country: string }
 
   preview('form', stage => {
@@ -46,5 +46,8 @@ const endpoint = sitePath('cities.json')
       note.textContent = cityId ? `Submitted city_id=${cityId}.` : 'Pick a city first.'
     })
     return controller
+  }, {
+    'Pick a city': root => fill(root, 'input[type="text"]', 'san'),
+    'Nothing picked': root => root.querySelector<HTMLFormElement>('form')!.requestSubmit(),
   })
 </script>

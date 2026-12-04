@@ -26,7 +26,7 @@ const endpoint = sitePath('cities.json')
 
 <script>
   import { createAutocomplete } from '@samline/autocomplete'
-  import { preview } from '../../shared/lib/preview'
+  import { preview, fill } from '../../shared/lib/preview'
   type City = { key: string; name: string; country: string }
 
   preview('events', stage => {
@@ -60,5 +60,8 @@ const endpoint = sitePath('cities.json')
     controller.on('error', ({ error }) => write(`error ${error}`))
     root.querySelector('.reset')!.addEventListener('click', () => controller.clear())
     return controller
+  }, {
+    'Fresh search': root => fill(root, 'input', 'lis'),
+    'No results': root => fill(root, 'input', 'zzz'),
   })
 </script>

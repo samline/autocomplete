@@ -15,9 +15,11 @@ const endpoint = sitePath('cities.json')
 
 <script>
   import { createAutocomplete } from '@samline/autocomplete'
+  import { preview, fill } from '../../shared/lib/preview'
   type City = { key: string; name: string; country: string }
-  const root = document.querySelector<HTMLElement>('[data-preview="render"]')!
-  createAutocomplete<City>('#preview-destination', {
+  preview('render', stage => {
+  const root = stage.querySelector<HTMLElement>('[data-preview="render"]')!
+  return createAutocomplete<City>('#preview-destination', {
     endpoint: root.dataset.endpoint!,
     minLength: 1,
     maxResults: 5,
@@ -32,5 +34,9 @@ const endpoint = sitePath('cities.json')
       country.textContent = city.country
       option.append(country)
     },
+  })
+  }, {
+    'Country per city': root => fill(root, 'input', 'san'),
+    'No results': root => fill(root, 'input', 'zzz'),
   })
 </script>
