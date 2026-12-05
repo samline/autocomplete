@@ -51,14 +51,19 @@ const css = `[data-example] { display: grid; gap: .75rem; }
 [data-example] [data-pills-below] { min-height: 2.25rem; }
 [data-example] .layout { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0; padding: .25rem; border: 1px solid var(--color-border, #888); border-radius: .625rem; justify-self: start; }
 [data-example] .layout legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-[data-example] .layout label { position: relative; display: flex; align-items: center; margin: 0; padding: .375rem .75rem; border-radius: .375rem; font-size: .875rem; cursor: pointer; }
+[data-example] .layout label { position: relative; display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin: 0; padding: 0 .75rem; border-radius: .375rem; font-size: .875rem; cursor: pointer; }
 [data-example] .layout input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
 [data-example] .layout label:has(:checked) { background: var(--color-bg-soft, #e4e4e7); box-shadow: inset 0 0 0 1px var(--color-border, #888); font-weight: 600; }
 [data-example] .layout label:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+[data-example] [data-hint] { margin-top: .5rem; font-size: .875rem; opacity: .75; }
+[data-example] .check { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin: 0; }
+[data-example] .check input { margin: 0; }
+[data-example] .primary, [data-example] .directory button { border-color: transparent; background: var(--color-accent, #6d28d9); color: var(--palette-on-accent, #fff); }
 [data-example] .directory { display: grid; gap: .5rem; padding: 0; margin: 0; list-style: none; }
 [data-example] .directory button { width: 100%; text-align: left; }
 [data-example] [aria-disabled="true"] { opacity: .65; }
-[data-example] select { padding: .75rem 1rem; border: 1px solid var(--color-border, #888); border-radius: .5rem; background: var(--color-bg-soft, #fff); color: inherit; font: inherit; }
+[data-example] select { padding: .75rem 1rem; border: 1px solid var(--color-border, #888); border-radius: .5rem; background: var(--color-bg-soft, #fff); color: inherit; font: inherit; appearance: none; padding-inline-end: 2.75rem; background-image: linear-gradient(45deg, transparent calc(50% - 0.0625rem), currentColor calc(50% - 0.0625rem) calc(50% + 0.0625rem), transparent calc(50% + 0.0625rem)), linear-gradient(135deg, transparent calc(50% - 0.0625rem), currentColor calc(50% - 0.0625rem) calc(50% + 0.0625rem), transparent calc(50% + 0.0625rem)); background-position: right 1.375rem center, right 1rem center; background-size: .375rem .375rem; background-repeat: no-repeat; cursor: pointer; }
+@media (forced-colors: active) { [data-example] select { appearance: auto; } }
 [data-example] input[type="text"]:disabled { opacity: .65; cursor: not-allowed; }
 [data-example] [data-autocomplete-option] small { display: block; opacity: .75; }
 [data-example] kbd { float: right; padding: 0 .375rem; border: 1px solid currentColor; border-radius: .25rem; font: .75rem/1.5 ui-monospace, monospace; opacity: .75; }`
@@ -69,7 +74,7 @@ export default [
     tab: 'Pills',
     title: 'Select several items as removable pills',
     description:
-      'Switch where the pills live: inside the field next to the input, or in their own list below it. The suggestions always open below the whole field, because the example moves controller.popupElement after it. transformSuggestions hides chosen teams and each pill is submitted as a repeated teams[] field; this composes the single-selection API, it is not a built-in multiple mode. With an empty input, Backspace focuses the last pill, Delete removes it, arrows move between pills and Escape returns to typing.',
+      'Choose Inside the field or Below the field, then type in Teams and pick items. Switch where the pills live: inside the field next to the input, or in their own list below it. The suggestions always open below the whole field, because the example moves controller.popupElement after it. transformSuggestions hides chosen teams and each pill is submitted as a repeated teams[] field; this composes the single-selection API, it is not a built-in multiple mode. With an empty input, Backspace focuses the last pill, Delete removes it, arrows move between pills and Escape returns to typing.',
     files: {
       html: `<div data-example="pills">
   <fieldset class="layout">
@@ -86,7 +91,7 @@ export default [
     <p id="pills-help">With no text, Backspace focuses the last pill and Delete removes it.</p>
     <div data-values></div>
     <p data-announcement role="status">No teams selected.</p>
-    <div class="actions"><button type="submit">Submit teams</button><button type="reset">Reset teams</button></div>
+    <div class="actions"><button type="submit" class="primary">Submit teams</button><button type="reset">Reset teams</button></div>
     <p data-submitted aria-live="polite">Nothing submitted yet.</p>
   </form>
 </div>`,
@@ -100,7 +105,7 @@ export default [
     tab: 'Hooks',
     title: 'Normalize, deduplicate and guard selections',
     description:
-      'Type “#de” to strip the # before searching and see one Design result despite duplicate source records. Type “en” and try Enterprise: beforeSelect rejects it and keeps the list open. No source-specific behavior is added to the package.',
+      'Type “#de” in Team to strip the # before searching and see one Design result despite duplicate source records. Then type “en” and try Enterprise: beforeSelect rejects it and keeps the list open. No source-specific behavior is added to the package.',
     files: {
       html: `<div data-example="hooks"><div class="field"><label for="hooks-input">Team</label><input id="hooks-input" type="text" placeholder="Try #de or en" /></div><p data-note role="status">Search with an optional # prefix.</p></div>`,
       css,
@@ -113,7 +118,7 @@ export default [
     tab: 'Plugins and cache',
     title: 'Observe cache hits through a reusable plugin',
     description:
-      'The telemetry plugin listens to load events and cleans up with destroy. Search for “en”, repeat it to hit the cache, then clear the cache and repeat to call the async source again. max and ttl bound the cache.',
+      'Type “en” in Team directory, press Repeat search to hit the cache, then press Clear cache and Repeat search to call the async source again. The telemetry plugin listens to load events and cleans up with destroy. max and ttl bound the cache.',
     files: {
       html: `<div data-example="plugins"><div class="field"><label for="plugins-input">Team directory</label><input id="plugins-input" type="text" placeholder="Try en" /></div><p data-requests>Source calls: 0</p><p data-note role="status">No searches yet.</p><div class="actions"><button type="button" data-repeat>Repeat search</button><button type="button" data-clear-cache>Clear cache</button></div></div>`,
       css,
@@ -126,9 +131,9 @@ export default [
     tab: 'State and prefill',
     title: 'Prefill an edit form and observe its state',
     description:
-      'setValue restores a saved object and its hidden id without a selection event. subscribe updates the status display; getState supplies the initial snapshot. Editing the label clears the selected id, and destroy releases the subscription.',
+      'Press Restore saved team, edit Assigned team, then press Clear team or Save assignment. setValue restores a saved object and its hidden id without a selection event. subscribe updates the status display; getState supplies the initial snapshot. Editing the label clears the selected id, and destroy releases the subscription.',
     files: {
-      html: `<div data-example="state"><form><div class="field"><label for="state-input">Assigned team</label><input id="state-input" type="text" /></div><div class="actions"><button type="button" data-prefill>Restore saved team</button><button type="button" data-clear>Clear team</button><button type="submit">Save assignment</button></div></form><p data-state role="status"></p><p data-submitted aria-live="polite">Nothing submitted yet.</p></div>`,
+      html: `<div data-example="state"><form><div class="field"><label for="state-input">Assigned team</label><input id="state-input" type="text" /></div><div class="actions"><button type="button" data-prefill>Restore saved team</button><button type="button" data-clear>Clear team</button><button type="submit" class="primary">Save assignment</button></div></form><p data-state role="status"></p><p data-submitted aria-live="polite">Nothing submitted yet.</p></div>`,
       css,
       js: script(setupState),
       esm: script(setupState, 'esm'),
@@ -139,9 +144,9 @@ export default [
     tab: 'Status and content',
     title: 'Customize loading, empty and error states',
     description:
-      'A simulated async directory makes loading visible. Search for “en” for results with a custom header and footer, “zzz” for an empty state, or enable Simulate failure and search again for an error. All content is rendered with textContent.',
+      'Type in Team directory: a simulated async directory makes loading visible. Search for “en” for results with a custom header and footer, “zzz” for an empty state, or enable Simulate failure and search again for an error. All content is rendered with textContent.',
     files: {
-      html: `<div data-example="rendering"><div class="field"><label for="rendering-input">Team directory</label><input id="rendering-input" type="text" placeholder="Try en or zzz" /></div><label><input type="checkbox" /> Simulate failure</label></div>`,
+      html: `<div data-example="rendering"><div class="field"><label for="rendering-input">Team directory</label><input id="rendering-input" type="text" placeholder="Try en or zzz" /></div><label class="check"><input type="checkbox" /> Simulate failure</label></div>`,
       css,
       js: script(setupRendering),
       esm: script(setupRendering, 'esm'),
@@ -152,7 +157,7 @@ export default [
     tab: 'Headless',
     title: 'Render a directory with the search pipeline alone',
     description:
-      'createSearch handles filtering while the application renders a persistent list of native buttons. Tab and Enter operate the results. This is a filterable directory, not a combobox: a custom combobox would also need application-owned ARIA and arrow-key behavior. The ESM version imports @samline/autocomplete/core; the CDN version loads that same module, since the browser bundle only exposes the controller.',
+      'Type in Filter teams, then press a result. createSearch handles filtering while the application renders a persistent list of native buttons. Tab and Enter operate the results. This is a filterable directory, not a combobox: a custom combobox would also need application-owned ARIA and arrow-key behavior. The ESM version imports @samline/autocomplete/core; the CDN version loads that same module, since the browser bundle only exposes the controller.',
     files: {
       html: `<div data-example="headless"><label for="headless-input">Filter teams</label><input id="headless-input" type="text" /><p data-note role="status"></p><ul class="directory" data-results aria-label="Matching teams"></ul></div>`,
       css,
@@ -165,7 +170,7 @@ export default [
     tab: 'Command palette',
     title: 'Build a command palette with actions and pages',
     description:
-      'Two local sections share a filter that also matches hidden keywords: “invoice” finds Billing and renderOption explains why. Shortcut hints and a footer are plain DOM nodes. The select event reports the section, the palette clears itself after each command and the last three picks return as Recent on an empty field.',
+      'Type “invoice” in Command and pick a command. Two local sections share a filter that also matches hidden keywords: “invoice” finds Billing and renderOption explains why. Shortcut hints and a footer are plain DOM nodes. The select event reports the section, the palette clears itself after each command and the last three picks return as Recent on an empty field.',
     files: {
       html: `<div data-example="palette"><div class="field"><label for="palette-input">Command</label><input id="palette-input" type="text" placeholder="Try new, invoice or theme" /></div><p data-output role="status">Nothing run yet.</p></div>`,
       css,
@@ -178,9 +183,9 @@ export default [
     tab: 'Dependent fields',
     title: 'Narrow one field by another',
     description:
-      'The country select drives the city search through a function endpoint, so each request reads the current country. Because results are cached per query, changing the country calls clearCache and clear. minLength: 0 lists every city of the country on focus, and the form submits both values.',
+      'Choose a country in Country, then type in City. The country select drives the city search through a function endpoint, so each request reads the current country. Because results are cached per query, changing the country calls clearCache and clear. minLength: 0 lists every city of the country on focus, and the form submits both values.',
     files: {
-      html: `<div data-example="dependent" data-endpoint="${endpoint}"><form><div class="field"><label for="dependent-country">Country</label><select id="dependent-country" name="country"><option value="">Choose a country</option><option>Colombia</option><option>Mexico</option><option>Spain</option></select></div><div class="field"><label for="dependent-input">City</label><input id="dependent-input" type="text" disabled /></div><div class="actions"><button type="submit">Submit</button></div></form><p data-note role="status">Choose a country first.</p></div>`,
+      html: `<div data-example="dependent" data-endpoint="${endpoint}"><form><div class="field"><label for="dependent-country">Country</label><select id="dependent-country" name="country"><option value="">Choose a country</option><option>Colombia</option><option>Mexico</option><option>Spain</option></select></div><div class="field"><label for="dependent-input">City</label><input id="dependent-input" type="text" disabled aria-describedby="dependent-hint" /><p id="dependent-hint" data-hint>Choose a country first.</p></div><div class="actions"><button type="submit" class="primary">Submit</button></div></form><p data-note role="status"></p></div>`,
       css,
       js: script(setupDependent),
       esm: script(setupDependent, 'esm'),

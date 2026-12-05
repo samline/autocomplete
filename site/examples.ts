@@ -18,7 +18,7 @@ export default [
     tab: 'Basic',
     title: 'Search a remote list as you type',
     description:
-      'Two characters start a debounced request. Arrow keys, Home, End, Enter, Escape and Tab work out of the box, and a late response never reopens a closed list.',
+      'Type two letters in City: two characters start a debounced request. Arrow keys, Home, End, Enter, Escape and Tab work out of the box, and a late response never reopens a closed list.',
     files: {
       html: `<div class="field">
   <label for="city">City</label>
@@ -64,7 +64,7 @@ Autocomplete.newAutocomplete({
     tab: 'Custom options',
     title: 'Render richer options',
     description:
-      'renderOption receives each option element, its suggestion and the render context, so you can append a secondary line with DOM nodes instead of HTML strings.',
+      'Type in Destination. renderOption receives each option element, its suggestion and the render context, so you can append a secondary line with DOM nodes instead of HTML strings.',
     files: {
       html: `<div class="field">
   <label for="destination">Destination</label>
@@ -114,7 +114,7 @@ Autocomplete.newAutocomplete({
     tab: 'Events',
     title: 'Follow the lifecycle with events',
     description:
-      'controller.on() subscribes to loadstart, load, open, close, select, clear and error. Type “lis”, retype it to see a cache hit, pick a city, then edit the text or press Clear. The same events bubble from the input as autocomplete:* DOM events.',
+      'Type “lis” in Origin, retype it to see a cache hit, pick a city, then edit the text or press Clear. controller.on() subscribes to loadstart, load, open, close, select, clear and error. The same events bubble from the input as autocomplete:* DOM events.',
     files: {
       html: `<div class="field">
   <label for="origin">Origin</label>
@@ -192,7 +192,7 @@ document.querySelector('#reset').addEventListener('click', () => controller.clea
     tab: 'Local data',
     title: 'Filter a local list without a server',
     description:
-      'Pass an array as source and the list is filtered in the browser, ignoring case and accents: typing “merida” finds “Mérida”. The matching part of each label is highlighted.',
+      'Type “merida” in Mexican state and it finds “Mérida”. Pass an array as source and the list is filtered in the browser, ignoring case and accents. The matching part of each label is highlighted.',
     files: {
       html: `<div class="field">
   <label for="state">Mexican state</label>
@@ -229,7 +229,7 @@ Autocomplete.newAutocomplete({
     tab: 'Sections',
     title: 'Group several sources and remember recent picks',
     description:
-      'sections searches a local list and a remote endpoint in parallel and renders each under its own heading. With recent, the last selections appear when the empty input gets focus or ArrowDown.',
+      'Type in Country or city, or focus it empty to see recent picks. sections searches a local list and a remote endpoint in parallel and renders each under its own heading. With recent, the last selections appear when the empty input gets focus or ArrowDown.',
     files: {
       html: `<div class="field">
   <label for="place">Country or city</label>
@@ -298,17 +298,18 @@ Autocomplete.newAutocomplete({
     tab: 'Forms',
     title: 'Submit an id with a form',
     description:
-      'hiddenInput creates a named hidden field that holds the selected id and empties when the text changes. popover renders the list in the top layer, so it escapes the card’s overflow: hidden.',
+      'Type in Destination, pick a city and press Submit. hiddenInput creates a named hidden field that holds the selected id and empties when the text changes. popover renders the list in the top layer, so it escapes the card’s overflow: hidden.',
     files: {
       html: `<form id="trip" class="card">
   <div class="field">
     <label for="destination-city">Destination</label>
     <input id="destination-city" type="text" />
   </div>
-  <button type="submit">Submit</button>
+  <button type="submit" class="primary">Submit</button>
 </form>
 <p id="submitted" aria-live="polite">Nothing submitted yet.</p>`,
       css: `${baseCss}
+.primary { padding: 0.75rem 1.4rem; border: 0; border-radius: 0.875rem; background: #6d28d9; color: #fff; font: inherit; cursor: pointer; }
 .card { overflow: hidden; max-width: 28rem; padding: 1rem; border: 1px solid #aaa; border-radius: 0.75rem; }`,
       js: `window.Autocomplete.newAutocomplete({
   id: 'destination-city',
@@ -358,7 +359,7 @@ document.querySelector('#trip').addEventListener('submit', event => {
     tab: 'No JavaScript',
     title: 'Configure it with data attributes',
     description:
-      'The standalone script mounts every input with data-autocomplete. Point it at an endpoint or a JSON list and tune it with data-autocomplete-* attributes, without writing a line of JavaScript.',
+      'Type in Fruit. The standalone script mounts every input with data-autocomplete. Point it at an endpoint or a JSON list and tune it with data-autocomplete-* attributes, without writing a line of JavaScript.',
     files: {
       html: `<script type="application/json" id="fruits">
   ["Aguacate", "Guayaba", "Limón", "Mamey", "Mango", "Papaya", "Pitahaya", "Tamarindo"]

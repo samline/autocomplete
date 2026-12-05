@@ -4,6 +4,7 @@ export const setupDependent = (root, createAutocomplete) => {
   const country = root.querySelector('select')
   const input = root.querySelector('input[type="text"]')
   const note = root.querySelector('[data-note]')
+  const hint = root.querySelector('[data-hint]')
   const { endpoint } = root.querySelector('[data-endpoint]').dataset
   const events = new AbortController()
   const controller = createAutocomplete(input, {
@@ -28,7 +29,7 @@ export const setupDependent = (root, createAutocomplete) => {
       controller.clearCache()
       controller.clear()
       input.disabled = !country.value
-      note.textContent = country.value
+      hint.textContent = country.value
         ? `Cities in ${country.value}. Focus the field to list them all.`
         : 'Choose a country first.'
       if (country.value) input.focus()
