@@ -329,6 +329,21 @@ describe('createAutocomplete', () => {
     expect(fetchMock).toHaveBeenCalledOnce()
   })
 
+  it('searches a committed IME value once even if Firefox sends a trailing input', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ results: places }))
+    vi.stubGlobal('fetch', fetchMock)
+    const controller = createAutocomplete('#place', { ...options(), debounce: 0 })
+    const input = controller.element
+    input.value = '東京'
+    input.dispatchEvent(new CompositionEvent('compositionend', { data: '東京' }))
+    input.dispatchEvent(new InputEvent('input', { inputType: 'insertCompositionText' }))
+    expect(fetchMock).toHaveBeenCalledOnce()
+
+    input.value = '東京駅'
+    input.dispatchEvent(new InputEvent('input', { inputType: 'insertText' }))
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
   it('moves to the first and last option with Home and End', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonResponse({ results: places })))
     const controller = createAutocomplete('#place', options())

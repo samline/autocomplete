@@ -617,9 +617,20 @@ export const autocomplete = <T = unknown>(
     )
   }
 
+  let committed: string | undefined
+  const handleCommit = () => {
+    committed = input.value
+    scheduleSearch()
+  }
   const handleInput = (event: Event): void => {
     // Wait for IME composition to finish (compositionend schedules the search).
-    if ((event as InputEvent).isComposing) return
+    const last = committed
+    committed = undefined
+    if (
+      (event as InputEvent).isComposing ||
+      (last === input.value && (event as InputEvent).inputType === 'insertCompositionText')
+    )
+      return
     scheduleSearch()
   }
 
@@ -697,7 +708,7 @@ export const autocomplete = <T = unknown>(
     destroyed = true
     cancel()
     input.removeEventListener('input', handleInput)
-    input.removeEventListener('compositionend', scheduleSearch)
+    input.removeEventListener('compositionend', handleCommit)
     input.removeEventListener('focus', handleFocus)
     input.removeEventListener('keydown', handleKeydown)
     document.removeEventListener('pointerdown', handleDocumentPointerDown)
@@ -717,7 +728,7 @@ export const autocomplete = <T = unknown>(
   }
 
   input.addEventListener('input', handleInput)
-  input.addEventListener('compositionend', scheduleSearch)
+  input.addEventListener('compositionend', handleCommit)
   input.addEventListener('focus', handleFocus)
   input.addEventListener('keydown', handleKeydown)
   document.addEventListener('pointerdown', handleDocumentPointerDown)
