@@ -6,6 +6,8 @@ All notable changes to `@samline/autocomplete` are documented in this file. The 
 
 ### Fixed
 
+- Align top-layer suggestions with the field when a mobile keyboard shifts the visual viewport.
+- Resolve CommonJS imports to CommonJS declarations in TypeScript node16 and node18 modes.
 - Avoid a duplicate source request when Firefox confirms an IME composition with a trailing input event.
 
 ## [3.1.0] - 2026-11-27

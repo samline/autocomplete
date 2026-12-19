@@ -25,6 +25,7 @@ const endpoint = sitePath('cities.json')
     const root = stage.querySelector<HTMLElement>('[data-preview="basic"]')!
     const note = root.querySelector('.note')!
     const controller = createAutocomplete<City>('#preview-city', {
+      popover: true,
       endpoint: root.dataset.endpoint!,
       minLength: 2,
       mapResponse: (payload, _response, query) =>

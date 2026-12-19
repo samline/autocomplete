@@ -62,7 +62,20 @@ export const createPositioner = ({
     if (popup.hidden) return
     // The previous cap clamps `offsetHeight` (the list scrolls), so measure the natural height.
     popup.style.maxHeight = ''
-    const rect = input.getBoundingClientRect()
+    const field = input.getBoundingClientRect()
+    // With the keyboard open WebKit can report client rectangles relative
+    // to the visual viewport while fixed CSS coordinates still start at
+    // the layout viewport. Measure that origin using the open popup itself.
+    let origin = 0
+    if (usePopover && window.visualViewport?.offsetTop) {
+      Object.assign(popup.style, { position: 'fixed', inset: 'auto', margin: '0', top: '0px' })
+      origin = popup.getBoundingClientRect().top
+    }
+    const rect = origin
+      ? new DOMRect(field.left, field.top - origin, field.width, field.height)
+      : field
+    // Wrapping depends on the input width, including on the first open.
+    if (usePopover) popup.style.width = `${rect.width}px`
     const side = chooseSide(rect)
     popup.dataset.placement = side
     // Never let the list outgrow the free space on the chosen side (keyboard, small windows).
@@ -76,7 +89,6 @@ export const createPositioner = ({
         inset: 'auto',
         margin: '0',
         left: `${rect.left}px`,
-        width: `${rect.width}px`,
         top: side === 'bottom' ? `${rect.bottom + offset}px` : 'auto',
         bottom: side === 'top' ? `${window.innerHeight - rect.top + offset}px` : 'auto',
       })
