@@ -213,7 +213,8 @@ for (const mode of [
       await expect(root.locator('[data-results] button')).toHaveCount(3)
       await root.locator('input').fill('en')
       await expect(root.locator('[data-results] button')).toHaveCount(1)
-      await root.locator('input').press('Tab')
+      await root.locator('input').press(await traversal(page))
+      await expect(root.locator('[data-results] button')).toBeFocused()
       await page.keyboard.press('Enter')
       await expect(root.locator('[data-note]')).toHaveText('Opened Engineering.')
       await root.locator('input').fill('zzz')
@@ -330,4 +331,19 @@ for (const width of [390, 1280]) {
     })
     expect(violations).toEqual([])
   })
+}
+
+async function traversal(page: import('@playwright/test').Page) {
+  const probe = await page.context().newPage()
+  try {
+    await probe.setContent('<input><a href="#ok">link</a>')
+    for (const key of ['Tab', 'Alt+Tab']) {
+      await probe.locator('input').press(key)
+      if (await probe.locator('a').evaluate(el => document.activeElement === el)) return key
+    }
+    throw Error('Cannot traverse link')
+  } finally {
+    await probe.close()
+    await page.bringToFront()
+  }
 }

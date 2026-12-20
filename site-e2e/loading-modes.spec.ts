@@ -1,11 +1,12 @@
 import { expect, test } from '@playwright/test'
+import { lastCopied, recordClipboard } from './clipboard'
 
 for (const route of ['examples/', 'docs/guides/examples/']) {
   test(`${route}: loading tabs, nested keyboard navigation and exact copies`, async ({
     page,
     context,
   }) => {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await recordClipboard(page)
     await page.goto(route)
     const preview = page.locator('[data-package-example="site/basic"]')
     await preview.locator('summary').click()
@@ -24,7 +25,7 @@ for (const route of ['examples/', 'docs/guides/examples/']) {
     expect(code).toContain('@samline/autocomplete/browser')
     expect(code).not.toContain('window.Autocomplete')
     await javascript.getByRole('button', { name: /copy/i }).click()
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(code)
+    expect(await lastCopied(page)).toBe(code)
     await expect(esm).toHaveAttribute('aria-selected', 'true')
   })
 }
