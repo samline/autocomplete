@@ -39,7 +39,24 @@ const endpoint = sitePath('cities.json')
         note.textContent = `Selected ${city.name}.`
       },
     })
-    return controller
+    // A landscape keyboard can leave less than one row above or below the
+    // input. Put the list beside it while that viewport is in use.
+    const viewport = window.visualViewport
+    if (!viewport || !controller.popupElement.showPopover) return controller
+    const layout = () => {
+      const compact = viewport.scale === 1 && viewport.height < 116 && root.clientWidth >= 440
+      root.toggleAttribute('data-short-viewport', compact)
+      if (!compact) return
+      root.style.setProperty('--city-top', `${viewport.offsetTop}px`)
+      root.style.setProperty('--city-height', `${viewport.height}px`)
+    }
+    viewport.addEventListener('resize', layout)
+    viewport.addEventListener('scroll', layout)
+    layout()
+    return [controller, () => {
+      viewport.removeEventListener('resize', layout)
+      viewport.removeEventListener('scroll', layout)
+    }]
   }, {
     'Several matches': root => fill(root, 'input', 'san'),
     'No results': root => fill(root, 'input', 'zzz'),

@@ -65,3 +65,14 @@
   border: 0.0625rem solid var(--color-border);
   border-radius: var(--radius-control);
 }
+
+/* The Basic preview uses the top layer. Override only its inline placement
+   when a landscape keyboard leaves room for just one row. */
+.preview[data-short-viewport] input[type='text'] {
+  width: 48%;
+}
+.preview[data-short-viewport] [data-autocomplete-popup]:popover-open {
+  inset: var(--city-top) 5vw auto auto !important;
+  width: 43vw !important;
+  max-height: var(--city-height) !important;
+}
