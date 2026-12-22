@@ -5,7 +5,7 @@ Landing, Examples and Docs for `@samline/autocomplete`, built with [package-land
 ## Run locally
 
 ```sh
-bun install --frozen-lockfile
+pnpm install --frozen-lockfile
 bun run build
 bun run site:dev
 ```

@@ -7,7 +7,7 @@ import { parseArgs } from 'node:util'
 /**
  * Convert a retired Starlight docs tree into this template's collection.
  *
- * scripts/doc-migration.json lists every page explicitly. Each page needs a
+ * site-tools/doc-migration.json lists every page explicitly. Each page needs a
  * hand-chosen titleAccent (never derived from the last word), a sidebar group
  * and order. `redirects` maps old public routes to new docs routes; assemble.mjs
  * writes a redirect page for each so old URLs and their fragments keep working.
@@ -186,11 +186,12 @@ export async function migrate(args = process.argv.slice(2)) {
   })
   const root = fileURLToPath(new URL('../', import.meta.url))
   const manifest = JSON.parse(
-    await readFile(values.manifest ?? join(root, 'scripts/doc-migration.json'), 'utf8')
+    await readFile(values.manifest ?? join(root, 'site-tools/doc-migration.json'), 'utf8')
   )
-  const sourceRoot = values.source ?? manifest.source
+  const sourceRoot = values.source
   if (!sourceRoot)
     throw new Error('Usage: bun run site:migrate:starlight --source ../pkg/src/content/docs')
+  if (!manifest.pages.length) throw new Error('Supply --manifest with a nonempty list of pages')
   const routes = Object.fromEntries(
     manifest.pages.map(page => [
       routeOf(page.source)

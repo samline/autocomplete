@@ -6,7 +6,7 @@
 
 ## Architecture
 
-Mirror the sibling `@samline` packages (`../ticker` is the closest reference).
+Use `../package-landing-docs` for shared website design and behavior.
 
 - `src/constants.ts`: defaults and data-attribute names.
 - `src/core/`: DOM-free contracts and helpers (types, validation, sources, the `createSearch` pipeline, cache, recent store, text matching and highlighting).

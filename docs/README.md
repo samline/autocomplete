@@ -8,11 +8,11 @@ Pagefind indexes article content after build and loads lazily through the top Dr
 
 Article frames native Astro/Shiki fences with the shared CodeFrame and preserves token spans. data-ui components are excluded from prose styles. Tabs, cards, callouts and mixed code files use shared components, not a Markdown transform that reconstructs them.
 
-Replace all instructional starter prose with the actual API and reconcile content-audit.json before release. Read ../ADAPTATION.md; run root bun run site:verify and check:release after adaptation.
+Check the examples against the package API and reconcile content-audit.json before release. Read https://github.com/samline/package-landing-docs/blob/main/ADAPTATION.md; run root bun run site:verify and bun run site:check:release after adaptation.
 
-Follow the root [PageSpeed performance contract](../AGENTS.md#pagespeed-performance-contract) for targets, asset/loading conventions, layout stability, measurement evidence and publication verification. Keep this policy linked when replicating the theme.
+Follow the root [PageSpeed performance contract](https://github.com/samline/package-landing-docs/blob/main/AGENTS.md#pagespeed-performance-contract) for targets, asset/loading conventions, layout stability, measurement evidence and publication verification. Keep this policy linked when replicating the theme.
 
-Drawer integration uses the published 5.1.2 root createDrawer API, native cloned content and owned-controller destruction. Native Drawer keeps focus, dismissal, gestures and locking; the site keeps its own ARIA state and lifecycle cleanup.
+Drawer integration uses the root createDrawer API from the version pinned in package.json, native cloned content and owned-controller destruction. Native Drawer keeps focus, dismissal, gestures and locking; the site keeps its own ARIA state and lifecycle cleanup.
 
 ## Current page visibility in documentation navigation
 

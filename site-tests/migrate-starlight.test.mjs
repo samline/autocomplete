@@ -124,3 +124,13 @@ test('title accents are hand-chosen trailing phrases', () => {
   for (const titleAccent of [undefined, 'Install the package', 'missing', 'Install'])
     assert.throws(() => convertStarlight('---\ntitle: x\n---\n', { ...page, titleAccent }, routes))
 })
+
+import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+
+test('the migration CLI reads its default manifest and requires an explicit historical source', () => {
+  const script = fileURLToPath(new URL('../site-tools/migrate-starlight.mjs', import.meta.url))
+  const result = spawnSync(process.execPath, [script, '--dry-run'], { encoding: 'utf8' })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /site:migrate:starlight --source/)
+})
